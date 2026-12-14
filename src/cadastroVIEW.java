@@ -1,6 +1,7 @@
+import javax.swing.JOptionPane;
+
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt
  */
 
 /**
@@ -140,58 +141,81 @@ public class cadastroVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_cadastroNomeActionPerformed
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
-        ProdutosDTO produto = new ProdutosDTO();
-        String nome = cadastroNome.getText();
-        String valor = cadastroValor.getText();
-        String status = "A Venda";
-        produto.setNome(nome);
-        produto.setValor(Integer.parseInt(valor));
-        produto.setStatus(status);
-        
-        ProdutosDAO produtodao = new ProdutosDAO();
-        produtodao.cadastrarProduto(produto);
-        
-    }//GEN-LAST:event_btnCadastrarActionPerformed
+       
+         // Obtém os dados informados pelo usuário.
+    String nome = cadastroNome.getText().trim();
+    String valorTexto = cadastroValor.getText().trim();
 
-    private void btnProdutosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProdutosActionPerformed
-        listagemVIEW listagem = new listagemVIEW(); 
-        listagem.setVisible(true);
-    }//GEN-LAST:event_btnProdutosActionPerformed
+    // Verifica se os campos foram preenchidos.
+    if (nome.isEmpty() || valorTexto.isEmpty()) {
+        JOptionPane.showMessageDialog(
+            this,
+            "Preencha o nome e o valor do produto."
+        );
+        return;
+    }
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(cadastroVIEW.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(cadastroVIEW.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(cadastroVIEW.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(cadastroVIEW.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+    try {
+
+        // Converte o valor para número inteiro.
+        int valor = Integer.parseInt(valorTexto);
+
+        if (valor < 0) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Informe um valor válido."
+            );
+            return;
         }
-        //</editor-fold>
 
-        /* Create and display the form */
+        // Cria o objeto com os dados do produto.
+        ProdutosDTO produto = new ProdutosDTO();
+
+        produto.setNome(nome);
+        produto.setValor(valor);
+        produto.setStatus("A Venda");
+
+        // Envia o produto para o banco de dados.
+        ProdutosDAO dao = new ProdutosDAO();
+        dao.cadastrarProduto(produto);
+
+        // Limpa os campos após o cadastro.
+        cadastroNome.setText("");
+        cadastroValor.setText("");
+
+    } catch (NumberFormatException erro) {
+
+        JOptionPane.showMessageDialog(
+            this,
+            "O valor deve ser informado somente com números inteiros."
+        );
+    }
+
+  
+    }//GEN-LAST:event_btnCadastrarActionPerformed
+/**
+ * Abre a tela de consulta dos produtos cadastrados.
+ *
+ * Cria uma nova instância da tela de listagem
+ * e a torna visível para o usuário.
+ *
+ * @param evt evento de clique no botão Consultar Produtos
+ */
+    private void btnProdutosActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnProdutosActionPerformed
+        // Cria a tela de listagem de produtos.
+    listagemVIEW listagem = new listagemVIEW();
+
+    // Exibe a tela de consulta.
+    listagem.setVisible(true);
+    }//GEN-LAST:event_btnProdutosActionPerformed
+ public static void main(String args[]) {
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
                 new cadastroVIEW().setVisible(true);
             }
         });
     }
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCadastrar;
